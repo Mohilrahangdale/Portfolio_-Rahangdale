@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-obsidian: #090C13;
+  --color-navy: #0F1624;
+  --color-surface: #141D2E;
+  --color-electric: #5E84CE;
+  --color-violet: #8B78C4;
+  --color-silver: #F3F6FA;
+  --color-muted: #8E9BB0;
+}
+
+@layer base {
+  html {
+    background-color: #090C13;
+    color: #F3F6FA;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #090C13;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #090C13;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1B2538;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2A3955;
+  }
+}
+
+/* Ambient drift animations reserved exclusively for the Home centerpiece */
+@keyframes ambientDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2.5%, -2%, 0) scale(1.04);
+  }
+}
+
+@keyframes orbDriftReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-2.5%, 2%, 0) scale(1.05);
+  }
+}
+
+.animate-ambient-drift {
+  animation: ambientDrift 20s ease-in-out infinite;
+}
+
+.animate-orb-reverse {
+  animation: orbDriftReverse 24s ease-in-out infinite;
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinSlowReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes profileAuraShift {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.58;
+  }
+  33% {
+    transform: scale(1.04) rotate(120deg);
+    opacity: 0.72;
+  }
+  66% {
+    transform: scale(0.98) rotate(240deg);
+    opacity: 0.64;
+  }
+}
+
+@keyframes profileParticleDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(4px, -8px, 0);
+    opacity: 0.9;
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 14s linear infinite;
+}
+
+.animate-spin-slow-reverse {
+  animation: spinSlowReverse 28s linear infinite;
+}
+
+.animate-profile-aura {
+  animation: profileAuraShift 12s ease-in-out infinite;
+}
+
+.animate-profile-particle {
+  animation: profileParticleDrift 6s ease-in-out infinite;
+}
+
+/* Tactile, understated buttons aligned with natural midnight navy & muted blue palette */
+.btn-glow-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #5E84CE 0%, #4E72BA 100%);
+  color: #F7FAFF;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.18) inset,
+    0 10px 24px -10px rgba(94, 132, 206, 0.55);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease, filter 200ms ease;
+}
+
+.btn-glow-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.07);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.24) inset,
+    0 14px 30px -10px rgba(94, 132, 206, 0.65);
+}
+
+.btn-glow-secondary {
+  position: relative;
+  overflow: hidden;
+  background: rgba(20, 29, 46, 0.72);
+  border: 1px solid rgba(226, 232, 242, 0.16);
+  color: #F3F6FA;
+  box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.7);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.btn-glow-secondary:hover {
+  transform: translateY(-1px);
+  border-color: rgba(94, 132, 206, 0.55);
+  background: rgba(26, 38, 60, 0.88);
+  box-shadow: 0 10px 24px -12px rgba(94, 132, 206, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ambient-drift,
+  .animate-orb-reverse,
+  .animate-spin-slow,
+  .animate-spin-slow-reverse,
+  .animate-profile-aura,
+  .animate-profile-particle {
+    animation: none;
+  }
+}
