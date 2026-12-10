@@ -3,16 +3,16 @@ import { AboutSection } from './components/AboutSection';
 import { ContactFooter } from './components/ContactFooter';
 import { EducationSection } from './components/EducationSection';
 import { HeroSection } from './components/HeroSection';
-import { Navbar, type NavSectionId } from './components/Navbar';
+import { Navbar } from './components/Navbar';
 import { ProjectsSection } from './components/ProjectsSection';
 import { SkillsSection } from './components/SkillsSection';
 import { WarriorIntroOverlay } from './components/WarriorIntroOverlay';
 
 const INTRO_STORAGE_KEY = 'mr_intro_seen';
-const SECTION_IDS: NavSectionId[] = ['home', 'about', 'skills', 'projects', 'education', 'contact'];
+const SECTION_IDS = ['home', 'about', 'skills', 'projects', 'education', 'contact'];
 
 export default function App() {
-  const [showIntro, setShowIntro] = useState<boolean>(() => {
+  const [showIntro, setShowIntro] = useState(() => {
     if (typeof window === 'undefined') return false;
     try {
       return window.sessionStorage.getItem(INTRO_STORAGE_KEY) !== '1';
@@ -21,7 +21,7 @@ export default function App() {
     }
   });
   const [replayCount, setReplayCount] = useState(0);
-  const [activeSection, setActiveSection] = useState<NavSectionId>('home');
+  const [activeSection, setActiveSection] = useState('home');
 
   const handleIntroComplete = useCallback(() => {
     try {
@@ -33,13 +33,13 @@ export default function App() {
   }, []);
 
   const handleReplayIntro = useCallback(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    window.scrollTo({ top: 0, behavior: 'instant' });
     setActiveSection('home');
     setReplayCount((c) => c + 1);
     setShowIntro(true);
   }, []);
 
-  const handleNavigate = useCallback((sectionId: NavSectionId) => {
+  const handleNavigate = useCallback((sectionId) => {
     setActiveSection(sectionId);
     const el = document.getElementById(sectionId);
     if (el) {
@@ -50,7 +50,7 @@ export default function App() {
   // Track active section while scrolling
   useEffect(() => {
     const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
-      (el): el is HTMLElement => el !== null,
+      (el) => el !== null,
     );
     if (elements.length === 0) return;
 
@@ -61,7 +61,7 @@ export default function App() {
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
 
         if (visible.length > 0) {
-          const id = visible[0].target.id as NavSectionId;
+          const id = visible[0].target.id;
           setActiveSection(id);
         }
       },

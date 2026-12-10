@@ -19,45 +19,25 @@ export const TRANSITION_CONFIG = {
   particleDispersalDuration: 2.4,
   /** Swift fade duration (ms) when the user clicks Skip Intro */
   skipFadeMs: 420,
-} as const;
+};
 
-interface DustParticle {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  radius: number;
-  alpha: number;
-  maxAlpha: number;
-  life: number;
-  maxLife: number;
-  tone: 'amber' | 'ochre' | 'silver';
-  drift: number;
-  growRate: number;
-}
-
-interface WarriorIntroOverlayProps {
-  isOpen: boolean;
-  onComplete: () => void;
-}
-
-function easeInOutCubic(t: number): number {
+function easeInOutCubic(t) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 }
 
-function easeOutQuart(t: number): number {
+function easeOutQuart(t) {
   return 1 - Math.pow(1 - t, 4);
 }
 
-export function WarriorIntroOverlay({ isOpen, onComplete }: WarriorIntroOverlayProps) {
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const rafRef = useRef<number>(0);
-  const particlesRef = useRef<DustParticle[]>([]);
+export function WarriorIntroOverlay({ isOpen, onComplete }) {
+  const videoRef = useRef(null);
+  const canvasRef = useRef(null);
+  const rafRef = useRef(0);
+  const particlesRef = useRef([]);
   const burstTriggeredRef = useRef(false);
   const completedRef = useRef(false);
   const skippingRef = useRef(false);
-  const skipStartRef = useRef<number>(0);
+  const skipStartRef = useRef(0);
 
   const [videoOpacity, setVideoOpacity] = useState(1);
   const [videoScale, setVideoScale] = useState(1);
@@ -71,10 +51,10 @@ export function WarriorIntroOverlay({ isOpen, onComplete }: WarriorIntroOverlayP
     onComplete();
   }, [onComplete]);
 
-  const spawnDustBurst = useCallback((width: number, height: number, count = 175) => {
+  const spawnDustBurst = useCallback((width, height, count = 175) => {
     const epicenterX = width * 0.5;
     const epicenterY = height * 0.62;
-    const next: DustParticle[] = [];
+    const next = [];
 
     for (let i = 0; i < count; i++) {
       const angle = Math.random() * Math.PI * 2;
@@ -82,8 +62,7 @@ export function WarriorIntroOverlay({ isOpen, onComplete }: WarriorIntroOverlayP
       const radialSpeed = (Math.min(width, height) * 0.38 + Math.random() * 420) * speedBias;
       const isCloudPuff = i < count * 0.32;
       const toneRoll = Math.random();
-      const tone: DustParticle['tone'] =
-        toneRoll < 0.52 ? 'ochre' : toneRoll < 0.82 ? 'amber' : 'silver';
+      const tone = toneRoll < 0.52 ? 'ochre' : toneRoll < 0.82 ? 'amber' : 'silver';
 
       next.push({
         x: epicenterX + (Math.random() - 0.5) * width * 0.38,
@@ -149,7 +128,7 @@ export function WarriorIntroOverlay({ isOpen, onComplete }: WarriorIntroOverlayP
   // Escape key shortcut to skip intro
   useEffect(() => {
     if (!isOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
+    const onKeyDown = (e) => {
       if (e.key === 'Escape') {
         handleSkip();
       }
@@ -175,7 +154,7 @@ export function WarriorIntroOverlay({ isOpen, onComplete }: WarriorIntroOverlayP
 
     let lastTimestamp = performance.now();
 
-    const step = (now: number) => {
+    const step = (now) => {
       const dt = Math.min((now - lastTimestamp) / 1000, 0.05);
       lastTimestamp = now;
 

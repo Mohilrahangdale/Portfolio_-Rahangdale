@@ -3,11 +3,6 @@ import { FileText, Github, Linkedin, Mail, Printer, X } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { CURRENT_LEARNING, EDUCATION, PROFILE, SKILLS } from '../data/portfolio';
 import { HeroSculpture } from './HeroSculpture';
-import type { NavSectionId } from './Navbar';
-
-interface HeroSectionProps {
-  onNavigate: (sectionId: NavSectionId) => void;
-}
 
 const RING_PARTICLES = [
   { top: '-6%', left: '52%', size: 4, color: '#35D6FF', delay: '0s', duration: '5.6s' },
@@ -19,12 +14,12 @@ const RING_PARTICLES = [
   { top: '20%', left: '-5%', size: 3.5, color: '#9B7BFF', delay: '0.4s', duration: '6.6s' },
 ];
 
-function CircularProfileFrame({ reducedMotion }: { reducedMotion: boolean | null }) {
-  const frameRef = useRef<HTMLDivElement | null>(null);
+function CircularProfileFrame({ reducedMotion }) {
+  const frameRef = useRef(null);
   const [imgError, setImgError] = useState(false);
 
   const handleFrameMove = useCallback(
-    (e: React.PointerEvent<HTMLDivElement>) => {
+    (e) => {
       if (reducedMotion || !frameRef.current) return;
       const rect = e.currentTarget.getBoundingClientRect();
       const px = (e.clientX - rect.left) / rect.width - 0.5;
@@ -168,13 +163,13 @@ function CircularProfileFrame({ reducedMotion }: { reducedMotion: boolean | null
   );
 }
 
-export function HeroSection({ onNavigate }: HeroSectionProps) {
+export function HeroSection({ onNavigate }) {
   const pointerOffset = useRef({ x: 0, y: 0 });
-  const parallaxLayerRef = useRef<HTMLDivElement | null>(null);
+  const parallaxLayerRef = useRef(null);
   const prefersReducedMotion = useReducedMotion();
   const [resumeOpen, setResumeOpen] = useState(false);
 
-  const handlePointerMove = useCallback((e: React.PointerEvent<HTMLElement>) => {
+  const handlePointerMove = useCallback((e) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     const ny = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
@@ -196,7 +191,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
 
   useEffect(() => {
     if (!resumeOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
+    const onKeyDown = (e) => {
       if (e.key === 'Escape') {
         setResumeOpen(false);
       }

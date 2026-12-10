@@ -1,30 +1,3 @@
-export interface SkillItem {
-  name: string;
-  category: 'Full-Stack' | 'Languages' | 'CS Core';
-  focus: string;
-  stage: 'Currently Learning' | 'Core Practice' | 'Foundation';
-}
-
-export interface ProjectItem {
-  id: string;
-  index: string;
-  title: string;
-  category: 'MERN Stack' | 'DSA & Logic' | 'Systems & OOP';
-  scope: string;
-  summary: string;
-  architectureNotes: string[];
-  stack: string[];
-  highlights: string[];
-}
-
-export interface EducationItem {
-  period: string;
-  degree: string;
-  status: string;
-  summary: string;
-  coursework: string[];
-}
-
 export const PROFILE = {
   name: 'Mohil Rahangdale',
   firstName: 'MOHIL',
@@ -41,7 +14,7 @@ export const PROFILE = {
   profileImagePath: '/images/profile.png',
   introVideoPath:
     '/assets/aistudio/Warrior_strikes_ground_with_sword_23aadabb_bef6464f.mp4',
-} as const;
+};
 
 export const CURRENT_LEARNING = [
   {
@@ -68,9 +41,9 @@ export const CURRENT_LEARNING = [
     title: 'Modern JavaScript',
     detail: 'Mastering asynchronous patterns, DOM architecture, and ESNext fundamentals.',
   },
-] as const;
+];
 
-export const SKILLS: SkillItem[] = [
+export const SKILLS = [
   {
     name: 'React',
     category: 'Full-Stack',
@@ -133,7 +106,7 @@ export const SKILLS: SkillItem[] = [
   },
 ];
 
-export const PROJECTS: ProjectItem[] = [
+export const PROJECTS = [
   {
     id: 'mern-task-workspace',
     index: '01',
@@ -216,7 +189,7 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
-export const EDUCATION: EducationItem[] = [
+export const EDUCATION = [
   {
     period: 'Present · Second Year',
     degree: 'Bachelor of Technology in Computer Science & Engineering',

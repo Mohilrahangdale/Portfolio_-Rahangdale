@@ -3,9 +3,7 @@ import { Menu, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import { PROFILE } from '../data/portfolio';
 
-export type NavSectionId = 'home' | 'about' | 'skills' | 'projects' | 'education' | 'contact';
-
-const NAV_LINKS: { id: NavSectionId; label: string }[] = [
+const NAV_LINKS = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
@@ -14,12 +12,7 @@ const NAV_LINKS: { id: NavSectionId; label: string }[] = [
   { id: 'contact', label: 'Contact' },
 ];
 
-interface NavbarProps {
-  activeSection: NavSectionId;
-  onNavigate: (sectionId: NavSectionId) => void;
-}
-
-export function Navbar({ activeSection, onNavigate }: NavbarProps) {
+export function Navbar({ activeSection, onNavigate }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -30,7 +23,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleSelect = (id: NavSectionId) => {
+  const handleSelect = (id) => {
     setMobileOpen(false);
     onNavigate(id);
   };

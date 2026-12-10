@@ -1,14 +1,8 @@
-import { useState, type FormEvent } from 'react';
+import { useState } from 'react';
 import { Check, Copy, Github, Linkedin, Mail, RotateCcw, Send } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
-import type { NavSectionId } from './Navbar';
 
-interface ContactFooterProps {
-  onNavigate: (sectionId: NavSectionId) => void;
-  onReplayIntro: () => void;
-}
-
-export function ContactFooter({ onNavigate, onReplayIntro }: ContactFooterProps) {
+export function ContactFooter({ onNavigate, onReplayIntro }) {
   const [copied, setCopied] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -26,7 +20,7 @@ export function ContactFooter({ onNavigate, onReplayIntro }: ContactFooterProps)
     }
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     const trimmedName = name.trim();
     const trimmedEmail = email.trim();

@@ -24,19 +24,10 @@ const IS_SOFTWARE_GL = (() => {
 // Pre-allocated math helpers (zero GC inside useFrame)
 const _dummy = new THREE.Object3D();
 
-interface ErrorBoundaryProps {
-  fallback: React.ReactNode;
-  children: React.ReactNode;
-}
+class CanvasErrorBoundary extends Component {
+  state = { hasError: false };
 
-interface ErrorBoundaryState {
-  hasError: boolean;
-}
-
-class CanvasErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
-  state: ErrorBoundaryState = { hasError: false };
-
-  static getDerivedStateFromError(): ErrorBoundaryState {
+  static getDerivedStateFromError() {
     return { hasError: true };
   }
 
@@ -74,19 +65,14 @@ function StudioEnvironment() {
   return null;
 }
 
-interface SculptureRigProps {
-  pointerOffset: React.MutableRefObject<{ x: number; y: number }>;
-  reducedMotion: boolean;
-}
-
-function KineticMetallicSculpture({ pointerOffset, reducedMotion }: SculptureRigProps) {
-  const rootRef = useRef<THREE.Group>(null);
-  const outerRingRef = useRef<THREE.Mesh>(null);
-  const midRingRef = useRef<THREE.Mesh>(null);
-  const accentRingRef = useRef<THREE.Mesh>(null);
-  const finsGroupRef = useRef<THREE.Group>(null);
-  const coreRef = useRef<THREE.Mesh>(null);
-  const nodesRef = useRef<THREE.InstancedMesh>(null);
+function KineticMetallicSculpture({ pointerOffset, reducedMotion }) {
+  const rootRef = useRef(null);
+  const outerRingRef = useRef(null);
+  const midRingRef = useRef(null);
+  const accentRingRef = useRef(null);
+  const finsGroupRef = useRef(null);
+  const coreRef = useRef(null);
+  const nodesRef = useRef(null);
 
   const [hovered, setHovered] = useState(false);
 
@@ -388,18 +374,14 @@ function StaticSculptureFallback() {
   );
 }
 
-interface HeroSculptureProps {
-  pointerOffset: React.MutableRefObject<{ x: number; y: number }>;
-}
-
-export function HeroSculpture({ pointerOffset }: HeroSculptureProps) {
+export function HeroSculpture({ pointerOffset }) {
   const [contextLost, setContextLost] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     setReducedMotion(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    const onChange = (e) => setReducedMotion(e.matches);
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, []);
@@ -435,7 +417,7 @@ export function HeroSculpture({ pointerOffset }: HeroSculptureProps) {
           onCreated={({ gl }) => {
             gl.outputColorSpace = THREE.SRGBColorSpace;
             const dom = gl.domElement;
-            const handleLost = (e: Event) => {
+            const handleLost = (e) => {
               e.preventDefault();
               setContextLost(true);
             };

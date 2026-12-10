@@ -1,14 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, Layers, X } from 'lucide-react';
-import { PROJECTS, type ProjectItem } from '../data/portfolio';
+import { PROJECTS } from '../data/portfolio';
 
-type ProjectFilter = 'All' | ProjectItem['category'];
-
-const PROJECT_FILTERS: ProjectFilter[] = ['All', 'MERN Stack', 'DSA & Logic', 'Systems & OOP'];
+const PROJECT_FILTERS = ['All', 'MERN Stack', 'DSA & Logic', 'Systems & OOP'];
 
 export function ProjectsSection() {
-  const [filter, setFilter] = useState<ProjectFilter>('All');
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [filter, setFilter] = useState('All');
+  const [selectedProject, setSelectedProject] = useState(null);
 
   const visibleProjects = useMemo(() => {
     if (filter === 'All') return PROJECTS;
@@ -17,7 +15,7 @@ export function ProjectsSection() {
 
   useEffect(() => {
     if (!selectedProject) return;
-    const onKeyDown = (e: KeyboardEvent) => {
+    const onKeyDown = (e) => {
       if (e.key === 'Escape') {
         setSelectedProject(null);
       }

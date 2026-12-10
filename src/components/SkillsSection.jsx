@@ -1,12 +1,10 @@
 import { useMemo, useState } from 'react';
-import { SKILLS, type SkillItem } from '../data/portfolio';
+import { SKILLS } from '../data/portfolio';
 
-type FilterCategory = 'All' | SkillItem['category'];
-
-const CATEGORIES: FilterCategory[] = ['All', 'Full-Stack', 'Languages', 'CS Core'];
+const CATEGORIES = ['All', 'Full-Stack', 'Languages', 'CS Core'];
 
 export function SkillsSection() {
-  const [activeCategory, setActiveCategory] = useState<FilterCategory>('All');
+  const [activeCategory, setActiveCategory] = useState('All');
 
   const filteredSkills = useMemo(() => {
     if (activeCategory === 'All') return SKILLS;
